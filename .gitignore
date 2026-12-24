@@ -1,0 +1,18 @@
+# Segredos e arquivos sensíveis — nunca commitar
+.env
+*.env
+*.key
+*.pem
+secrets*
+auth.json
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node (se houver scripts depois)
+node_modules/
+*.log
