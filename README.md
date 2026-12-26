@@ -12,7 +12,7 @@ Projeto de uma **empresa autônoma operada por agentes de IA** em uma VPS gratui
 
 | Fase | Descrição | Status |
 |---|---|---|
-| 0 | Conta Oracle + acesso SSH + diagnóstico da VPS | 🔄 conta Oracle provisionada (cloud account: `edufs41`, Brasil Leste/São Paulo, usuário `edufs41@gmail.com`) + budget `alerta-1-dolar` (US$ 1/mês, alerta 90%) ativo; falta criar a instância ARM + diagnóstico |
+| 0 | Conta Oracle + acesso SSH + diagnóstico da VPS | 🔄 conta Oracle provisionada (`edufs41`, Brasil Leste/São Paulo) + budget `alerta-1-dolar` (US$ 1/mês, alerta 90%) + VCN `vcn-jeafshop` criada (subnet pública, Internet Gateway, security list SSH); bloqueio atual: `Out of host capacity` para VM.Standard.A1.Flex (2 OCPU/12 GB) em São Paulo — tentando retry/instância menor |
 | 1 | Paperclip + empresa + 4 cargos + meta + orçamento | ⏳ aguarda Fase 0 |
 | 2 | DeskcommCRM + WhatsApp + funil + rastreio de anúncios | ⏳ |
 | 3 | Modelo local + rotinas de autonomia + prova final | ⏳ |
