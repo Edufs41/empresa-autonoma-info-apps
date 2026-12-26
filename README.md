@@ -12,7 +12,7 @@ Projeto de uma **empresa autônoma operada por agentes de IA** em uma VPS gratui
 
 | Fase | Descrição | Status |
 |---|---|---|
-| 0 | Conta Oracle + acesso SSH + diagnóstico da VPS | 🔄 em execução (conta Oracle em criação — empresa: **JeafShop**) |
+| 0 | Conta Oracle + acesso SSH + diagnóstico da VPS | 🔄 conta Oracle criada (cloud account: `edufs41`, região Brazil East/São Paulo, usuário `edufs41@gmail.com`) — aguardando provisionamento |
 | 1 | Paperclip + empresa + 4 cargos + meta + orçamento | ⏳ aguarda Fase 0 |
 | 2 | DeskcommCRM + WhatsApp + funil + rastreio de anúncios | ⏳ |
 | 3 | Modelo local + rotinas de autonomia + prova final | ⏳ |
