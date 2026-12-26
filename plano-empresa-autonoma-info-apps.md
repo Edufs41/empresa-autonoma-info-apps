@@ -156,7 +156,7 @@ mostrada e aprovada antes de publicar.
    sha256 do instalador; `onboard --yes --install-service`; serviço aponta para o Node correto.
 9. Conectar a assinatura Gemini (adapter). **Testar em pequena antes de dependência** (não
    confirmado pelo guia original).
-10. Criar a empresa no Paperclip: nome + descrição; meta com número e prazo ("daqui a 6 meses:
+10. Criar a empresa no Paperclip com o nome **JeafShop** (decidido em 26/12/2026 — mesma marca usada na conta Oracle e futura marca aos clientes) + descrição do que vende e para quem; meta com número e prazo ("daqui a 6 meses:
     X clientes / R$ Y"); 2-4 metas menores por função.
 11. Orçamento: teto mensal discutido com o dono; conferir `budget overview` e ajustar
     `unpricedUsagePolicy`.
