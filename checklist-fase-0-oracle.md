@@ -1,7 +1,32 @@
-# Checklist Fase 0 — Oracle Cloud + acesso à VPS
-# Empresa autônoma de Info Apps · elaborados em 24/12/2026
-# Marque com [x] conforme executar. Nada aqui cobra dinheiro desde que você fique
-# dentro dos limites do Always Free (ver alerta da seção 4).
+# Checklist Fase 0 — trilha Oracle Cloud + acesso à VPS
+# Empresa autônoma de Info Apps · elaborado em 24/12/2026 · status revisado em 27/12/2026
+
+> **Status em 27/12/2026 — trilha Oracle em pausa.** O [README](README.md) é o status oficial. A decisão original de 24/12/2026 (Oracle como única trilha) está em revisão: a VPS Hostinger já contratada é candidata a servidor oficial, **mas ainda não foi aprovada pelo dono**. Nada foi instalado, limpo, desligado ou reconfigurado na Hostinger para o JeafShop, e não houve novas tentativas na Oracle.
+>
+> Este documento continua sendo a **trilha Oracle da Fase 0**, mantida para eventual retomada. As caixas abaixo distinguem o que já existe do que foi apenas planejado.
+
+## Estado atual da trilha Oracle
+
+### Já feito — somente provisionamento
+
+- [x] Conta Oracle provisionada (`edufs41`), região home São Paulo `sa-saopaulo-1`, AD `KvCE:SA-SAOPAULO-1-AD-1`.
+- [x] Budget `alerta-1-dolar` ativo: limite de US$ 1/mês, alerta em 90%.
+- [x] VCN `vcn-jeafshop` criada, com subnet pública, Internet Gateway, rotas e security list liberando entrada TCP 22 (SSH).
+
+### Ainda não feito
+
+- [ ] Instância `VM.Standard.A1.Flex` de 2 OCPU ARM / 12 GB RAM, Ubuntu 24.04 aarch64. **Nenhuma instância foi iniciada.**
+- [ ] IP público, acesso SSH e diagnóstico somente leitura (Parte C).
+- [ ] Confirmar o endereço destinatário dos alertas do budget.
+- [ ] Backup opcional da Parte B4.
+- [ ] Escolher o servidor oficial e responder às perguntas da Parte D.
+
+### O que está bloqueado e por quê
+
+- As últimas tentativas de instância retornaram `Out of host capacity` e depois HTTP 429 `Too many requests for the tenant`. **Não repetir tentativas por conta própria enquanto a trilha estiver em pausa.**
+- Não recriar a conta nem trocar a região: a região home é imutável. A recomendação atual é **manter** conta, budget e VCN como alternativa futura, sem apagar nada.
+- Sem instância não há IP público, SSH nem máquina para rodar a Parte C.
+- A Hostinger tem outro caminho de acesso (hPanel e console web; SSH direto do PC em timeout) e já contém serviços de outros projetos. Ela **não** é tratada por este checklist e não pode ser limpa nem reutilizada sem o "sim" explícito do dono e sem backup externo verificável do que importa.
 
 ---
 
@@ -26,7 +51,7 @@ Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub"
 ### A2. Anotar os dados que você vai precisar (num arquivo local, não no chat)
 
 - [ ] IP público da instância
-- [ ] Porta SSH (Oracle usa **22** por padrão; o "22022" do guia era da HostGator)
+- [ ] Porta SSH (Oracle usa **22** por padrão; o "22022" do guia era de outro provedor, não da Hostinger)
 - [ ] Usuário (no Ubuntu da Oracle costuma ser `ubuntu`)
 - [ ] A chave pública de A1 (vai para a VPS, não é segredo)
 
@@ -34,44 +59,41 @@ Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub"
 
 ## PARTE B — No site da Oracle Cloud (só você pode fazer)
 
-### B1. Criar a conta
-- [ ] Acessar https://cloud.oracle.com e criar conta (região: escolher a mais próxima, ex. `sa-saopaulo-1`)
-- [ ] Inserir cartão de crédito (verificação de identidade — **não cobra nada no Always Free**)
-- [ ] **IMPORTANTE**: ativar o alerta de budget (seção B5)
+### B1. Criar a conta — feito
+- [x] Conta provisionada (`edufs41`), região home `sa-saopaulo-1` (AD `KvCE:SA-SAOPAULO-1-AD-1`). A região home é imutável.
+- [x] Verificação de identidade exigida pela Oracle na abertura da conta (etapa já cumprida para a conta existir; não repetir). A Oracle pode exigir cartão na criação de recursos; **nunca registrar dados de cartão neste repositório**.
+- [x] **IMPORTANTE**: alerta de budget ativado — ver B5.
 
-### B2. Criar a instância ARM
+### B2. Criar a instância ARM — não iniciada
 - [ ] Menu: **Compute → Instances → Create Instance**
 - [ ] Name: `empresa-infoapps`
 - [ ] Image: **Ubuntu 24.04** (aarch64/ARM)
 - [ ] Shape: **VM.Standard.A1.Flex**
   - [ ] OCPUs: **2**
   - [ ] Memory: **12 GB**
-  - ⚠️ Se der "insufficient capacity": tentar em **outra região** ou aguardar dias
-    (a Oracle é conhecida por esconder capacidade ARM do free tier)
+  - ⚠️ Se der "insufficient capacity": **não** trocar de região nem recriar a conta. A região home é imutável; o registro de 27/12/2026 é aguardar e manter a trilha em pausa. Um fallback de 1 OCPU / 6 GB seria inferior e não foi adotado.
 - [ ] Boot volume: até 200 GB (usar ~47 GB é suficiente; não precisa de tudo)
 - [ ] SSH keys: colar a chave pública de A1
 
-### B3. Configurar a rede (crítico para o stack)
-- [ ] A instância precisa de **subpod público com IP público**:
-  - VCN criada automaticamente pelo assistente, ou manualmente
-  - **Security List/NSG**: liberar **entrada TCP 22** (SSH) e depois, na Fase 2,
-    TCP 80/443 (CRM via Caddy)
-  - ⚠️ Lembrete do guia: portas de voz (DeskVoice, fase 4) exigem liberação no
-    **painel/provedor**, não só no `ufw` da VM
-- [ ] Reservar **IP público estático** (Reserved Public IP) — se a instância for
-    reclamada por inatividade e recriada, o IP muda; com Reserved IP ele se mantém
+### B3. Configurar a rede — VCN pronta; falta a instância
+- [x] VCN `vcn-jeafshop` criada com subnet pública, Internet Gateway, rotas e security list liberando **entrada TCP 22** (SSH).
+- [ ] Quando a instância existir: confirmar que ela recebeu **IP público** e, na Fase 2, liberar TCP 80/443 para o CRM via Caddy.
+  - ⚠️ Lembrete do guia: portas de voz (DeskVoice, fase 4) exigem liberação no **painel/provedor**, não só no `ufw` da VM.
+- [ ] Reservar **IP público estático** (Reserved Public IP) para a instância — se ela for reclamada por inatividade e recriada, o IP efêmero muda; com Reserved IP ele se mantém. Só faz sentido depois que houver instância.
 
-### B4. (Opcional, recomendado) segunda VM de backup
+### B4. (Opcional, recomendado) segunda VM de backup — só se a trilha Oracle for retomada
 - [ ] Criar uma VM pequena sempre-ligada nas **2 VMs AMD free de 1 GB** — serve só
     para guardar backups (dump do banco + arquivos de segredos) fora da instância principal.
     A Oracle pode reclamar a instância ARM ociosa; a de backup é sua rede de segurança.
     (Ou fazer backup por download manual para o notebook — mais simples para começar.)
+- [ ] Nada disso deve ser criado por conta própria: a trilha está em pausa e a Oracle permanece apenas como alternativa futura.
 
-### B5. Alerta de orçamento (rede de segurança contra cobrança acidental)
-- [ ] Billing → Budgets: criar budget com limite **$1/mês** e alerta em 90%
+### B5. Alerta de orçamento (rede de segurança contra cobrança acidental) — feito
+- [x] Budget `alerta-1-dolar` criado e ativo: limite **$1/mês** com alerta em 90%.
+- [ ] Conferir se o endereço destinatário dos alertas é o e-mail certo (pendência menor, não bloqueia).
 - [ ] Entender: você só paga se criar recursos **fora** do Always Free (ex.: IP público
     extra em OCI, block storage além de 200 GB, ou converter a conta para PAYG e criar
-    VMs caras). Dentro do free tier, a fatura fica $0.
+    VMs caras). Dentro do free tier, a fatura fica $0. O budget é uma rede de segurança, não uma cota gratuita.
 
 ### B6. Prova de vida da instância
 - [ ] Instância em estado **RUNNING**
@@ -83,6 +105,7 @@ Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub"
 
 > Rodar do terminal local. Substituir `<IP>` e `<porta>` pelos valores de A2.
 > O usuário no Ubuntu da Oracle normalmente é `ubuntu`.
+> **Só se aplica à instância Oracle**, que ainda não existe. Na Hostinger o acesso prático tem sido pelo console web do hPanel, e este bloco precisaria ser adaptado à via aprovada.
 
 ### C1. Testar o acesso com comando inofensivo
 ```powershell
@@ -94,13 +117,13 @@ ssh -p <porta> ubuntu@<IP> hostname
 ### C2. Criar atalho local (para não digitar IP/porta toda hora)
 ```powershell
 # Adicionar ao arquivo ~/.ssh/config (criar se não existe):
-#   Host hg-vps
+#   Host oracle-jeafshop
 #     Hostname <IP>
 #     User ubuntu
 #     Port <porta>
 #     IdentityFile ~/.ssh/id_ed25519
 # Testar:
-ssh hg-vps hostname
+ssh oracle-jeafshop hostname
 ```
 
 ### C3. Diagnóstico — SÓ LEITURA (não muda nada na máquina)
@@ -131,6 +154,14 @@ não é o que este plano espera numa máquina zerada.
 
 ## PARTE D — Decisões pendentes antes da Fase 1 (perguntas para o dono)
 
+### D0. Infraestrutura — bloqueiam a Fase 0 hoje
+
+- [ ] **Servidor oficial:** adotamos a Hostinger como servidor oficial do JeafShop e pausamos as tentativas na Oracle? *(Recomendação ainda não aceita formalmente. A conta, o budget e a VCN Oracle continuam intactos como alternativa futura.)*
+- [ ] **Serviços que já existem na Hostinger:** o site Orbital Automação (`/consultoria/`) e os containers antigos podem sair da VPS, ou precisam permanecer/migrar? Se precisarem ficar, onde e como? *(A migração concluída do DSH não responde isso e não autoriza limpar a VPS.)*
+- [ ] **Custo real da Hostinger:** confirmar em fatura/hPanel o plano, o valor em reais e o ciclo de cobrança, para saber se o custo incremental do JeafShop é mesmo zero. Specs atuais (vCPU, RAM, disco livre, sistema) também precisam ser reconfirmados antes de instalar. *(Nunca colar dados de pagamento ou credenciais no chat nem no repositório.)*
+
+### D1. Negócio, escopo e orçamento de IA
+
 1. **Domínio**: você tem um domínio onde consegue criar subdomínios (`crm.seudominio.com`)?
    → Sem ele, operamos pelo IP + túnel SSH (funciona, mas menos profissional para anúncios).
 2. **Meta da empresa**: em 6 meses, que número define sucesso? (clientes, faturamento,
@@ -145,11 +176,19 @@ não é o que este plano espera numa máquina zerada.
 
 ## Fim da Fase 0 — critérios de conclusão
 
-- [ ] Conta Oracle criada com budget de $1 configurado
+### Critérios atuais — válidos para qualquer trilha aprovada
+
+- [ ] Decisão explícita do dono registrada: Hostinger adotada como servidor oficial **ou** trilha Oracle retomada.
+- [ ] Se Hostinger: custo/plano confirmados em fatura/hPanel e destino do site Orbital Automação e dos containers antigos definido pelo dono.
+- [ ] Acesso administrativo funcionando pela via aprovada (SSH por chave na Oracle; na Hostinger, SSH ou console web do hPanel).
+- [ ] Diagnóstico só-leitura executado e anotado. Na Oracle, usar C3/C4. Na Hostinger, adaptar ao console web: conferir sistema, CPU, memória livre, disco livre, containers e serviços ativos, **sem instalar, parar ou remover nada**.
+- [ ] Perguntas de negócio e orçamento de IA (D1) respondidas pelo dono.
+
+### Critérios específicos da trilha Oracle — somente se ela for retomada
+
+- [x] Conta Oracle criada com budget de $1 configurado
 - [ ] Instância ARM 2 OCPU / 12 GB RUNNING com IP público
 - [ ] Acesso SSH por chave funcionando (com atalho local)
 - [ ] Diagnóstico só-leitura executado e anotado (C4)
-- [ ] 5 perguntas de D respondidas pelo dono
 
-**Quando tudo isso estiver marcado, a Fase 1 (Paperclip + empresa no Paperclip) pode começar.**
-O plano completo está em `plano-empresa-autonoma-info-apps.md`.
+**Quando os critérios atuais estiverem marcados, a Fase 0 termina e a Fase 1 (Paperclip + empresa no Paperclip) pode começar.** Os critérios Oracle só valem se o dono decidir retomar essa trilha. O plano completo está em `plano-empresa-autonoma-info-apps.md`.

@@ -6,6 +6,16 @@
 > Elaborado em 24/12/2026 com base no guia `material-empresa-autonoma-7-ias.md` e em fatos
 > reconfirmados na web na mesma data (ver seção 8, "Fatos verificados").
 
+## Revisão de status — 27/12/2026
+
+> **O [README](README.md) é a fonte oficial de status e prevalece sobre este plano em caso de divergência.** O texto original de 24/12/2026 foi preservado abaixo como referência do desenho geral (stack, departamentos, fases e riscos). A escolha de servidor e o andamento da Fase 0 mudaram desde a elaboração.
+
+- **Servidor oficial ainda não definido.** A Oracle Cloud Always Free foi a escolha original, mas **não há instância iniciada**. A trilha está em pausa: a conta, o budget e a VCN existem; faltam instância, IP público, SSH e diagnóstico. Não houve novas tentativas depois dos limites de capacidade e do HTTP 429. A recomendação de adotar a Hostinger e pausar a Oracle ainda **não foi aceita formalmente** pelo dono.
+- **VPS Hostinger já contratada está em avaliação como candidata**, não aprovada. Ela já é usada por outros projetos. Não é “grátis”: o custo incremental do JeafShop pode ser zero se a máquina já estiver paga, mas plano, valor em reais e ciclo de cobrança precisam ser confirmados em fatura/hPanel. Specs relatados anteriormente (KVM 2, 2 vCPU, 8 GB RAM, ~100 GB NVMe, Ubuntu 26.04) são evidência histórica a reconfirmar, não medição atual.
+- **A migração do DSH (DeepSeek Harness) da VPS para o desktop foi concluída conforme o dono**, corroborada localmente pela presença de 96 sessões importadas no desktop. Isso não é auditoria independente de todos os arquivos, workspaces, presets ou bundles, nem autorização para limpar ou reutilizar a VPS.
+- **Nada foi instalado, removido, desligado ou reconfigurado na Hostinger para o JeafShop.** O site Orbital Automação (`/consultoria/`), a página DSH Drive Connector, o DSH e os indícios de containers antigos pertencem a outros contextos. O destino deles ainda depende do dono; qualquer remoção exige decisão explícita e backup externo verificável do que importa.
+- **Fase 0 em andamento; Fase 1 não iniciada.** Enquanto as duas decisões de infraestrutura da Parte D do checklist não forem respondidas, não instalar nem limpar nada. As seções abaixo são o plano de referência, não uma autorização de execução.
+
 ---
 
 ## 0. Missão e contexto
@@ -18,6 +28,8 @@ comunidades) dentro de uma VPS gratuita, com agentes de IA operando 24h. Recurso
 - **Máquina local com Ollama + LM Studio** (11 modelos) → reforço para tarefas simples (não roda 24h)
 - **Tavily** (free tier) → busca web da IA instaladora
 - VPS alvo: **Oracle Cloud Always Free** (ver seção 2)
+
+> **Revisão 27/12/2026:** a Oracle era o alvo original. Hoje o servidor oficial ainda **não está definido**; o status vale o do [README](README.md).
 
 ## 1. Regras de conduta (herdadas do guia principal)
 
@@ -48,7 +60,9 @@ comunidades) dentro de uma VPS gratuita, com agentes de IA operando 24h. Recurso
 
 **Oracle Cloud Always Free**, shape `VM.Standard.A1.Flex`, 2 OCPU / 12 GB, Ubuntu 24.04 (aarch64).
 
-Mitigações obrigatórias:
+> **Revisão 27/12/2026 — decisão original sob revisão.** A Oracle foi a escolha de 24/12, mas **não há instância iniciada** e a trilha está em pausa. O servidor oficial ainda não foi definido. A recomendação atual é adotar a VPS **Hostinger** já contratada pelo dono — provedor diferente do HostGator citado na tabela — e pausar as tentativas Oracle; isso ainda **não foi aceito formalmente**. A Hostinger está em avaliação, já hospeda outros projetos e tem custo incremental a confirmar em fatura/hPanel; specs e orçamento abaixo foram estimados para o alvo Oracle de 12 GB e precisam ser revalidados antes de qualquer instalação.
+
+Mitigações obrigatórias (texto original de 24/12/2026):
 1. **Alerta de orçamento em $1** no Console da Oracle (rede de segurança contra cobrança acidental).
 2. **Backups fora da Oracle**: o guia da Free4Dev é explícito — "do not put anything irreplaceable
    on it". Backup semanal do banco e dos segredos para outro lugar (ex.: outra VM AMD free da
@@ -57,6 +71,8 @@ Mitigações obrigatórias:
    AMD de 1 GB apenas como backup, não como host.
 4. **Plano B**: quando o free tier der sinal de instabilidade (ou o negócio validar), migrar para
    VPS paga (HostGator 4 GB ou similar). Migração = mesmo stack, só muda a máquina.
+
+> **Revisão 27/12/2026 — mitigação 3 superada.** **Não** tentar outra região nem recriar a conta: a região home é imutável, e as tentativas já feitas esbarraram em `Out of host capacity` e depois HTTP 429 `Too many requests for the tenant`. Enquanto a trilha Oracle estiver em pausa, não fazer novas tentativas. O item 1 (budget de $1) já está ativo; o item 2 (backups externos e verificáveis) continua valendo para qualquer servidor. O item 4 segue apenas como ideia geral de plano B; a candidata concreta agora é a Hostinger já contratada, ainda em avaliação.
 
 ### Capacidade do alvo (12 GB)
 
@@ -141,6 +157,9 @@ mostrada e aprovada antes de publicar.
 ## 6. Plano de implementação em fases
 
 ### Fase 0 — Contratação e acesso (dia 1)
+
+> **Revisão 27/12/2026:** roteiro original para uma VPS nova na Oracle. O andamento real está no README e no checklist. Na Oracle, os itens 1 e 3 já foram cumpridos (conta e budget `alerta-1-dolar`) e a VCN também já existe; **não recriar a conta**. Os itens 2 e 4–6 seguem pendentes e a trilha está em pausa. A Hostinger não é máquina zerada: já tem outros serviços e só pode ser reutilizada com decisão explícita do dono e backup externo verificável. As fases seguintes são desenho de referência e não começaram.
+
 1. Criar conta Oracle Cloud (cartão; nunca cobra no free tier).
 2. Criar instância ARM: `VM.Standard.A1.Flex`, 2 OCPU / 12 GB, Ubuntu 24.04.
 3. Definir alerta de budget em $1.
@@ -221,6 +240,8 @@ mostrada e aprovada antes de publicar.
 | Tráfego pago | Verba de marketing, separada | decisão do dono |
 | Linha telefônica | R$ 0 | só com DeskVoice (fase 4) |
 
+> **Revisão 27/12/2026:** a linha “VPS (Oracle free)” vale só para a trilha Oracle, que não tem instância e está em pausa. A Hostinger já é paga pelo dono; o custo incremental do JeafShop pode ser zero, mas o valor em reais, o plano e o ciclo de cobrança desta conta precisam ser confirmados em fatura/hPanel. As demais linhas continuam como estimativas do desenho original, não como custos medidos.
+
 ## 8. Fatos verificados em 24/12/2026 (reconfirmar na fonte na hora)
 
 - **Oracle Always Free**: 2 OCPU ARM / 12 GB RAM / 200 GB / 10 TB saída — corte de jun/2026
@@ -256,3 +277,5 @@ mostrada e aprovada antes de publicar.
 | Segredos vazados | Arquivos 600 na VPS; nunca no chat; caminho dos segredos no relatório, nunca o valor |
 | Agentes gastarem demais | `budget overview` semanal pelo Controlador; `unpricedUsagePolicy` configurado |
 | Guia desatualizado (projetos mudam semanalmente) | Regra 1: README atual da fonte manda; avisar o dono da diferença |
+
+> **Revisão 27/12/2026:** na primeira linha da tabela, “tentar outra região” está **superado** — a região home é imutável e não se deve recriar a conta (ver revisão da seção 2). As demais linhas seguem como riscos gerais do desenho; o risco de mexer em serviços alheios na Hostinger está descrito no README.
