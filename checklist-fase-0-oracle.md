@@ -1,9 +1,11 @@
 # Checklist Fase 0 — trilha Oracle Cloud + acesso à VPS
-# Empresa autônoma de Info Apps · elaborado em 24/12/2026 · status revisado em 27/12/2026
+# Empresa autônoma de Info Apps · elaborado em 24/12/2026 · status revisado em 28/12/2026
 
 > **Status em 27/12/2026 — trilha Oracle em pausa.** O [README](README.md) é o status oficial. A decisão original de 24/12/2026 (Oracle como única trilha) está em revisão: a VPS Hostinger já contratada é candidata a servidor oficial, **mas ainda não foi aprovada pelo dono**. Nada foi instalado, limpo, desligado ou reconfigurado na Hostinger para o JeafShop, e não houve novas tentativas na Oracle.
 >
 > Este documento continua sendo a **trilha Oracle da Fase 0**, mantida para eventual retomada. As caixas abaixo distinguem o que já existe do que foi apenas planejado.
+
+> **Atualização de status em 28/12/2026.** O [README](README.md) continua sendo a fonte oficial. O dono informou renovação automática da Hostinger de R$ 1.067,88/ano, com cobrança prevista em 27/05/2027; fatura e hPanel ainda não foram auditados. O nicho não é fixo: a estratégia é descobri-lo pelos sinais de mercado descritos na [estratégia de mineração de ofertas](estrategia-mineracao-ofertas.md). O motor de IA está em avaliação comparativa (Gemini, modelo local e outras opções em tarefas adequadas), não em escolha binária decidida. O Google Colab (“COLLAB”) é apenas opção experimental, somente com conta própria do dono, dentro dos termos e com autorização; não é servidor oficial nem motor aprovado. A trilha Oracle segue em pausa, sem instância e sem novas tentativas.
 
 ## Estado atual da trilha Oracle
 
@@ -169,6 +171,7 @@ não é o que este plano espera numa máquina zerada.
 3. **O que vende e para quem?** → vira a descrição da empresa e o tom dos agentes.
 4. **Qual IA você quer como motor dos agentes**: Gemini (assinatura que você tem) ou
    modelo local? → Fase 1 valida o adapter `gemini_local` em pequena antes de depender.
+   *(Pergunta do desenho original, mantida como registro. Ver atualização de 28/12/2026 no topo: a escolha não é binária nem foi decidida; o motor está em avaliação comparativa em tarefas reais, incluindo outras opções adequadas.)*
 5. **Teto de orçamento de IA por mês**: quanto você aceita que os agentes gastem
    (ou, com assinatura Gemini, qual é o limite de uso que você quer respeitar)?
 

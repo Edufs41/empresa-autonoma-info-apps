@@ -1,4 +1,6 @@
-# Plano: Empresa Autônoma de Info Apps na VPS — começando grátis
+# Plano: Empresa Autônoma de Info Apps — JeafShop
+
+> **Título original (24/12/2026): “Plano: Empresa Autônoma de Info Apps na VPS — começando grátis”.** O título foi ajustado em 27/12/2026 para não sugerir que a hospedagem é gratuita ou que o desenho inicial está confirmado. O corpo original foi preservado com notas datadas; onde elas apontarem mudança, prevalecem o [README](README.md) e a [estratégia de negócio](estrategia-mineracao-ofertas.md).
 
 > **Como usar:** entregue este arquivo a uma IA de terminal (Claude Code, Codex, Gemini CLI, OpenCode)
 > e escreva: *"Leia este plano e execute as fases na ordem, seguindo as regras de conduta da seção 1."*
@@ -11,10 +13,13 @@
 > **O [README](README.md) é a fonte oficial de status e prevalece sobre este plano em caso de divergência.** O texto original de 24/12/2026 foi preservado abaixo como referência do desenho geral (stack, departamentos, fases e riscos). A escolha de servidor e o andamento da Fase 0 mudaram desde a elaboração.
 
 - **Servidor oficial ainda não definido.** A Oracle Cloud Always Free foi a escolha original, mas **não há instância iniciada**. A trilha está em pausa: a conta, o budget e a VCN existem; faltam instância, IP público, SSH e diagnóstico. Não houve novas tentativas depois dos limites de capacidade e do HTTP 429. A recomendação de adotar a Hostinger e pausar a Oracle ainda **não foi aceita formalmente** pelo dono.
-- **VPS Hostinger já contratada está em avaliação como candidata**, não aprovada. Ela já é usada por outros projetos. Não é “grátis”: o custo incremental do JeafShop pode ser zero se a máquina já estiver paga, mas plano, valor em reais e ciclo de cobrança precisam ser confirmados em fatura/hPanel. Specs relatados anteriormente (KVM 2, 2 vCPU, 8 GB RAM, ~100 GB NVMe, Ubuntu 26.04) são evidência histórica a reconfirmar, não medição atual.
+- **VPS Hostinger já contratada está em avaliação como candidata**, não aprovada. Ela já é usada por outros projetos. **O dono informou em 27/12/2026** renovação automática de **R$ 1.067,88 por 1 ano**, com cobrança prevista em **27/05/2027** — equivalente gerencial de R$ 88,99/mês (÷ 12), embora o pagamento seja anual. É custo existente real e recorrente; usar capacidade já paga pode dar custo incremental zero ao JeafShop, mas não torna a máquina gratuita. Plano, tributos e specs atuais ainda não foram conferidos em auditoria. Specs relatados antes (KVM 2, 2 vCPU, 8 GB RAM, ~100 GB NVMe, Ubuntu 26.04) são evidência histórica a reconfirmar, não medição atual.
+- **Estratégia de negócio definida pelo dono em 27/12/2026:** minerar ofertas com sinais de venda, criar info apps low ticket originais e operar site, hospedagem e vendas com marca sem rosto. O nicho não é fixo: emerge das buscas e da análise. As rotas Brasil → Europa (EUR/GBP) e mercados em dólar, Europa → EUA (USD) e EUA → Europa (EUR/GBP) são hipóteses comerciais. Oferta validada na origem é evidência a investigar, não garantia de venda no destino. Autonomia comercial total e lucro não estão comprovados. Detalhes e critérios na [`estrategia-mineracao-ofertas.md`](estrategia-mineracao-ofertas.md).
+- **Orçamento adiado conscientemente** para quando houver necessidade concreta; não há teto mensal de IA definido. A prioridade é usar os recursos já contratados. Nenhum anúncio pago, API paga, crédito, domínio novo ou upgrade será contratado antes de apresentar finalidade, custo atual e recorrente, benefício esperado e limite de gasto ao dono.
+- **Motor de IA em avaliação, não escolhido.** A assinatura Gemini existente é a candidata principal, mas não há prova de que inclua API/automação de agentes nem cota suficiente. O modelo local será comparado em tarefas adequadas antes de qualquer dependência; o desenho antigo de Gemini como motor principal via `gemini_local` e local apenas para tarefas simples não está fechado.
 - **A migração do DSH (DeepSeek Harness) da VPS para o desktop foi concluída conforme o dono**, corroborada localmente pela presença de 96 sessões importadas no desktop. Isso não é auditoria independente de todos os arquivos, workspaces, presets ou bundles, nem autorização para limpar ou reutilizar a VPS.
 - **Nada foi instalado, removido, desligado ou reconfigurado na Hostinger para o JeafShop.** O site Orbital Automação (`/consultoria/`), a página DSH Drive Connector, o DSH e os indícios de containers antigos pertencem a outros contextos. O destino deles ainda depende do dono; qualquer remoção exige decisão explícita e backup externo verificável do que importa.
-- **Fase 0 em andamento; Fase 1 não iniciada.** Enquanto as duas decisões de infraestrutura da Parte D do checklist não forem respondidas, não instalar nem limpar nada. As seções abaixo são o plano de referência, não uma autorização de execução.
+- **Fase 0 em andamento; Fase 1 não iniciada.** Enquanto o dono não responder às decisões de infraestrutura da Parte D do checklist e não autorizar expressamente, não instalar nem limpar nada. As seções abaixo são o plano de referência, não uma autorização de execução.
 
 ---
 
@@ -30,6 +35,8 @@ comunidades) dentro de uma VPS gratuita, com agentes de IA operando 24h. Recurso
 - VPS alvo: **Oracle Cloud Always Free** (ver seção 2)
 
 > **Revisão 27/12/2026:** a Oracle era o alvo original. Hoje o servidor oficial ainda **não está definido**; o status vale o do [README](README.md).
+>
+> **Revisão 28/12/2026:** a missão de montar a JeafShop com agentes de IA continua, mas “VPS gratuita”, “24h” e “Gemini como motor principal” eram premissas do desenho original, não fatos comprovados. A Hostinger já contratada tem custo real informado pelo dono; a Oracle está em pausa, sem instância. A assinatura Gemini é candidata, sem prova de que inclua API/automação de agentes ou cota suficiente. Ollama e LM Studio na máquina local são recursos para testes comparativos em tarefas adequadas, não um motor 24h aprovado. O Google Colab (“COLLAB”) é opção em avaliação apenas como laboratório remoto: a GPU fica na infraestrutura do Google, não na VPS, e isso não reduz o custo da Hostinger. O nicho não é fixo: emerge da mineração de ofertas descrita na [`estratégia de negócio`](estrategia-mineracao-ofertas.md).
 
 ## 1. Regras de conduta (herdadas do guia principal)
 
@@ -96,6 +103,8 @@ disponível e como autentica pela assinatura (o guia cita que login de assinatur
 para autorizar no navegador). **Não confirmado pelo guia original** (ele tratava Claude/Codex) —
 testar em pequena antes de dependência.
 
+> **Revisão 28/12/2026 — motor em avaliação.** A tabela acima é o desenho original de 24/12/2026, não arquitetura decidida nem autorização de instalação. A assinatura Gemini é candidata, mas não há prova de que inclua API/automação de agentes, cota suficiente ou custo marginal zero; o adapter `gemini_local` precisa ser validado em teste pequeno. O modelo local será comparado em tarefas reais e adequadas — qualidade, formato, latência, memória e uso de GPU — antes de qualquer dependência. Ollama/LM Studio na máquina local e llama.cpp na VPS são hipóteses de teste, não serviços aprovados. Nada foi instalado na VPS nem no Colab. O Google Colab pode ser explorado como laboratório interativo remoto, com conta própria do dono e dentro dos termos, mas um notebook com GPU L4 ociosa e `Install complete` não é endpoint permanente: o print de 27/12 mostra falha de conexão ao servidor Ollama. Um eventual endpoint autenticado e estável para os agentes via Colab não foi validado nem aprovado; a avaliação de uso comercial/automação é documental, não parecer jurídico.
+
 ## 4. O stack de ferramentas (decisão por ferramenta)
 
 | Ferramenta | Veredicto | Por quê |
@@ -107,6 +116,8 @@ testar em pequena antes de dependência.
 | Nod | ❌ adiar (fase 4) | Precisa 8 GB sozinho; rotinas iniciais cabem no Paperclip (cron nativo) |
 | OpenBot | ❌ não instalar | Licença **PolyForm Noncommercial** exige licença paga para uso comercial; prospecção nativa do CRM já resolve |
 | OpenWA | ❌ não instalar | Caso raro; o CRM já traz o motor de WhatsApp (WAHA) |
+
+> **Revisão 28/12/2026 — nenhum veredicto desta tabela é autorização de instalação.** As recomendações e armadilhas abaixo são históricas do guia de 24/12/2026. Nada foi instalado na Hostinger nem no Colab. Paperclip e DeskcommCRM só entram após a Fase 0, auditoria de folga de memória/disco, portas e proxy reverso, e autorização específica. Modelo local na VPS é hipótese condicionada a testes comparativos e à memória realmente livre — não se instala automaticamente “se sobrar ≥ 3 GB”. O Colab não é ferramenta aprovada do stack; é apenas laboratório remoto em avaliação. DeskVoice, Nod, OpenBot e OpenWA seguem adiados ou fora como no desenho, sujeitos a reconferência de licença e custo antes de qualquer adoção.
 
 ### Armadilhas conhecidas do CRM (do guia, 01/12/2026 — reconfirmar no README)
 
@@ -169,6 +180,9 @@ mostrada e aprovada antes de publicar.
 6. Mostrar o que foi achado em linguagem simples e reconfirmar o plano.
 
 ### Fase 1 — Base da empresa (dias 1-3)
+
+> **Revisão 28/12/2026 — Fase 1 não iniciada.** Os passos 7–14 são o roteiro original e só começam após a Fase 0 concluída e autorização específica para instalar. Os prazos são ilustrativos. A conexão da assinatura Gemini no passo 9 está em avaliação: o adapter precisa ser testado em pequena, sem prova de API, cota ou custo marginal zero. A meta de 6 meses e o teto de orçamento do passo 11 ainda não foram definidos pelo dono; a empresa não deve ser ativada para gastar. A descrição do negócio segue a estratégia de minerar ofertas e criar info apps low ticket originais, não um nicho fixo. O nome JeafShop está decidido.
+
 7. Preparar a base: updates, Docker + Compose v2 + buildx, firewall preservando o SSH
    (lembrete: `ufw` não filtra portas publicadas pelo Docker).
 8. Instalar Paperclip: usuário `paperclip` (não-root) + linger; Node 24 do sistema;
@@ -184,6 +198,9 @@ mostrada e aprovada antes de publicar.
 14. **Prova**: painel abre pelo túnel; Diretor concluiu a primeira tarefa.
 
 ### Fase 2 — Motor de clientes (dias 3-7)
+
+> **Revisão 28/12/2026 — Fase 2 não iniciada.** Os passos 15–21 pressupõem auditoria da máquina, custos conhecidos e capacidade comprovada de memória, disco e portas, além de decisão sobre domínio e sobre os serviços já existentes na Hostinger. Instalação do CRM, conexão de WhatsApp, prospecção e anúncios só ocorrem com autorização, conta e número do dono, respeitando limites e políticas das plataformas. Sem domínio próprio, operar por IP/localhost + túnel é uma limitação provisória de validação, não solução profissional de longo prazo. Credenciais Gemini no CRM dependem de a assinatura permitir esse uso. O CRM padrão usa portas 80/443 e não deve disputar o proxy com Orbital/DSH; qualquer instalação exige desenho isolado e backup.
+
 15. Instalar DeskcommCRM em modo sem perguntas, `.env` preenchido. Banco na própria VPS
     (`install-single-server.sh`) ou Supabase free (Session pooler).
 16. DNS (se houver domínio): registros A para `crm.dominio.com`; conferir com `dig` antes
@@ -199,6 +216,9 @@ mostrada e aprovada antes de publicar.
     responde; um clique no link de captura aparece com origem no contato.
 
 ### Fase 3 — Autonomia e prova final (dias 7-14)
+
+> **Revisão 28/12/2026 — Fase 3 não iniciada.** Os passos 22–26 são o desenho original. O modelo local na VPS não é presumido: depende de auditoria da folga real e de testes comparativos aprovados de qualidade, latência, memória e uso de GPU. O Colab é apenas laboratório experimental em avaliação, não peça aprovada nem backend garantido. “Absorve tarefas simples” e a tabela de prova são hipóteses: cada item só vale depois de executado e observado. A reinicialização do passo 25 exige autorização específica, backup verificado e janela segura para os serviços existentes.
+
 22. Modelo local (llama.cpp) se sobrar ≥ 3 GB: `llama-server` em `127.0.0.1`, `--api-key`,
     `--threads` = núcleos, modelo pequeno GGUF. Medir e reportar velocidade em palavras.
     Consumidores: tarefas internas (classificar/resumir). **Não** publicar no CRM
@@ -221,6 +241,9 @@ mostrada e aprovada antes de publicar.
     ferramenta, memória usada, e o que o dono precisa fazer com as próprias mãos.
 
 ### Fase 4 — Crescimento (contínuo)
+
+> **Revisão 28/12/2026 — crescimento futuro, não iniciado.** Nod, DeskVoice e novos departamentos dependem de validação do negócio, receita, custos e aprovação. A migração do passo 30 para uma “VPS paga” está superada como premissa: a Hostinger já está contratada, com custo informado de R$ 1.067,88/ano, e é candidata em avaliação; a Oracle segue em pausa. Não há receita comprovada nem decisão de contratar máquina adicional.
+
 27. Ativar departamentos conforme validação: Pesquisa/Mercado, Divulgação, Produção, Lançamento.
 28. Nod em máquina separada (ou VPS de 8 GB) quando houver rotinas com navegador/e-mail/agenda.
     Desenho Paperclip→Nod (ida pelo `POST /api/schedules` com o token; volta por rotina de leitura
@@ -241,6 +264,8 @@ mostrada e aprovada antes de publicar.
 | Linha telefônica | R$ 0 | só com DeskVoice (fase 4) |
 
 > **Revisão 27/12/2026:** a linha “VPS (Oracle free)” vale só para a trilha Oracle, que não tem instância e está em pausa. A Hostinger já é paga pelo dono; o custo incremental do JeafShop pode ser zero, mas o valor em reais, o plano e o ciclo de cobrança desta conta precisam ser confirmados em fatura/hPanel. As demais linhas continuam como estimativas do desenho original, não como custos medidos.
+
+> **Revisão 28/12/2026 — estimativas do desenho original, não custos medidos.** A assinatura Gemini já paga pelo dono não comprova uso por API/agentes nem custo marginal zero. Modelo local, Tavily, voz e demais serviços só entram no orçamento com custo e consumo medidos; o free tier Tavily (~1.000 buscas/mês) é estimativa original não reverificada. Domínio próprio é custo anual real se necessário para marca profissional e TLS: não há domínio JeafShop confirmado nem orçamento aprovado para registrá-lo. Tráfego pago fica adiado sem verba aprovada. Linha telefônica só faria sentido com DeskVoice em fase futura. Hostinger: valor informado pelo dono de R$ 1.067,88/ano com cobrança prevista em 27/05/2027 (equivalente gerencial de R$ 88,99/mês); plano, tributos e specs ainda sem auditoria, e quanto do custo já contratado é atribuível ao JeafShop permanece em aberto. Nenhuma receita comprovada.
 
 ## 8. Fatos verificados em 24/12/2026 (reconfirmar na fonte na hora)
 
@@ -279,3 +304,5 @@ mostrada e aprovada antes de publicar.
 | Guia desatualizado (projetos mudam semanalmente) | Regra 1: README atual da fonte manda; avisar o dono da diferença |
 
 > **Revisão 27/12/2026:** na primeira linha da tabela, “tentar outra região” está **superado** — a região home é imutável e não se deve recriar a conta (ver revisão da seção 2). As demais linhas seguem como riscos gerais do desenho; o risco de mexer em serviços alheios na Hostinger está descrito no README.
+>
+> **Revisão 28/12/2026:** “modelo local absorve tarefas simples” é hipótese não medida e não substitui automaticamente um motor aprovado. Depender de cota, API ou termos da assinatura Gemini, ou do runtime interativo do Google Colab, é risco não mitigado enquanto não houver teste e avaliação de uso compatível. O Colab não é backend garantido nem reduz o custo da Hostinger. Também são riscos abertos dados de crédito/API e segredos operacionais em tela ou histórico, gastos não aprovados, indisponibilidade e dependência de terceiros. Nada disso se resolve só com configuração de orçamento no Paperclip: exige prova antes de depender, limites explícitos e plano de contingência aprovado.
